@@ -1,0 +1,12 @@
+{
+  "name": "user-management-system",
+  "version": "1.0.0",
+  "description": "Full-stack user management system",
+  "private": true,
+  "scripts": {
+    "dev": "cd frontend && npm run dev",
+    "start": "cd backend && node server.js",
+    "backend": "cd backend && node server.js",
+    "frontend": "cd frontend && npm run dev"
+  }
+}

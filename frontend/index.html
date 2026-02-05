@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Management System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>User Management System</h1>
+        </header>
+
+        <!-- Notification Toast -->
+        <div id="notification" class="notification hidden">
+            <span id="notificationMessage"></span>
+        </div>
+
+        <!-- Sign Up Form Section -->
+        <section class="form-section">
+            <h2>Sign Up</h2>
+            <form id="signupForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName">First Name *</label>
+                        <input type="text" id="firstName" name="firstName" required pattern="[A-Za-z\s]+" title="Name can only contain letters and spaces">
+                        <small class="error-message" id="firstNameError"></small>
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName">Last Name *</label>
+                        <input type="text" id="lastName" name="lastName" required pattern="[A-Za-z\s]+" title="Name can only contain letters and spaces">
+                        <small class="error-message" id="lastNameError"></small>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="age">Date of Birth *</label>
+                        <input type="date" id="age" name="age" required max="">
+                        <small class="error-message" id="ageError"></small>
+                    </div>
+                    <div class="form-group">
+                        <label for="gender">Gender *</label>
+                        <select id="gender" name="gender" required>
+                            <option value="">Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="mobileNo">Mobile Number *</label>
+                        <input type="tel" id="mobileNo" name="mobileNo" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="homeAddress">Home Address *</label>
+                    <textarea id="homeAddress" name="homeAddress" rows="3" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password *</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Submit</button>
+            </form>
+        </section>
+
+        <!-- Users List Section -->
+        <section class="users-section">
+            <div class="section-header">
+                <h2>Registered Users</h2>
+                <button id="refreshBtn" class="btn btn-secondary">Refresh</button>
+            </div>
+            <div id="usersList" class="users-list">
+                <p class="loading">Loading users...</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Edit User Modal -->
+    <div id="editModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Edit User</h2>
+                <button class="close-btn" id="closeModal">&times;</button>
+            </div>
+            <form id="editForm">
+                <input type="hidden" id="editUserId">
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editFirstName">First Name *</label>
+                        <input type="text" id="editFirstName" name="firstName" required pattern="[A-Za-z\s]+" title="Name can only contain letters and spaces">
+                        <small class="error-message" id="editFirstNameError"></small>
+                    </div>
+                    <div class="form-group">
+                        <label for="editLastName">Last Name *</label>
+                        <input type="text" id="editLastName" name="lastName" required pattern="[A-Za-z\s]+" title="Name can only contain letters and spaces">
+                        <small class="error-message" id="editLastNameError"></small>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editAge">Date of Birth *</label>
+                        <input type="date" id="editAge" name="age" required max="">
+                        <small class="error-message" id="editAgeError"></small>
+                    </div>
+                    <div class="form-group">
+                        <label for="editGender">Gender *</label>
+                        <select id="editGender" name="gender" required>
+                            <option value="">Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editEmail">Email *</label>
+                        <input type="email" id="editEmail" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editMobileNo">Mobile Number *</label>
+                        <input type="tel" id="editMobileNo" name="mobileNo" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="editHomeAddress">Home Address *</label>
+                    <textarea id="editHomeAddress" name="homeAddress" rows="3" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="editPassword">Password *</label>
+                    <input type="password" id="editPassword" name="password" required>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelEdit">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Update</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

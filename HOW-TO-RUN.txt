@@ -1,0 +1,42 @@
+═══════════════════════════════════════════════════
+   HOW TO RUN THE SITE - SIMPLE STEPS
+═══════════════════════════════════════════════════
+
+METHOD 1: EASIEST - Use Command Prompt
+─────────────────────────────────────────
+1. Press Windows Key + R
+2. Type: cmd
+3. Press Enter
+4. Copy and paste this line:
+   cd "C:\Users\1234\Desktop\NEW P"
+5. Press Enter
+6. Copy and paste this line:
+   run-server.bat
+7. Press Enter
+8. Keep this window open!
+9. Double-click frontend\index.html to open the website
+
+METHOD 2: PowerShell (If Method 1 doesn't work)
+─────────────────────────────────────────
+1. Right-click on the folder "NEW P"
+2. Select "Open in Terminal" or "Open PowerShell window here"
+3. Copy and paste this:
+   $env:PATH += ";C:\Program Files\nodejs"
+   cd backend
+   node server.js
+4. Press Enter
+5. Keep this window open!
+6. Double-click frontend\index.html to open the website
+
+METHOD 3: Direct Node Command
+─────────────────────────────────────────
+1. Open PowerShell in the "NEW P" folder
+2. Copy and paste ALL of this at once:
+   $env:PATH += ";C:\Program Files\nodejs"; cd backend; node server.js
+3. Press Enter
+4. Keep this window open!
+5. Double-click frontend\index.html
+
+═══════════════════════════════════════════════════
+IMPORTANT: Keep the server window open while using the site!
+═══════════════════════════════════════════════════
